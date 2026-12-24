@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_master_rive/splash_master_rive.dart';
 
 void main() {
@@ -33,9 +33,7 @@ class _HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Rive Splash Example')),
-      body: const Center(
-        child: Text('Rive splash complete!'),
-      ),
+      body: const Center(child: Text('Rive splash complete!')),
     );
   }
 }

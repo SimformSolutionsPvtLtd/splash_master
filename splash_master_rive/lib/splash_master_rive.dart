@@ -19,6 +19,7 @@
 library splash_master_rive;
 
 export 'package:splash_master/splash_master.dart';
+
 export 'src/rive_config.dart';
 export 'src/rive_source.dart';
 export 'src/rive_splash.dart';

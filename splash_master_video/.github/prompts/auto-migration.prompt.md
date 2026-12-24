@@ -76,6 +76,7 @@ Edit the project's `pubspec.yaml`:
    splash_master_video: ^X.Y.Z   # if Video is used
    splash_master_lottie: ^X.Y.Z  # if Lottie is used
    ```
+   Version 2.0.0 and later of `splash_master_rive`, `splash_master_video` and `splash_master_lottie` need Flutter 3.47 / Dart 3.13 or newer. With them, also add `material_ui: ^1.4.0` when the app uses Material widgets, and replace `package:flutter/material.dart` with `package:material_ui/material_ui.dart` in every Dart file, not only the entry file. If the project is on an older Flutter, use `^1.0.0` of these packages and keep `package:flutter/material.dart`.
 
 4. Show the user a diff of the changes before applying.
 5. After editing, run: `flutter pub get`

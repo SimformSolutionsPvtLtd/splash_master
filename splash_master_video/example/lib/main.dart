@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_master_video/splash_master_video.dart';
 
 void main() {
@@ -35,9 +35,7 @@ class _HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Video Splash Example')),
-      body: const Center(
-        child: Text('Video splash complete!'),
-      ),
+      body: const Center(child: Text('Video splash complete!')),
     );
   }
 }

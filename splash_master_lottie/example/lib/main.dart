@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_master_lottie/splash_master_lottie.dart';
 
 void main() {
@@ -37,9 +37,7 @@ class _HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Lottie Splash Example')),
-      body: const Center(
-        child: Text('Lottie splash complete!'),
-      ),
+      body: const Center(child: Text('Lottie splash complete!')),
     );
   }
 }

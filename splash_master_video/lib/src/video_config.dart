@@ -52,5 +52,5 @@ class VideoConfig {
 
   /// Provides the callback with [VideoPlayerController] as argument on video controller initialized
   final Function(VideoPlayerController videoController)?
-      onVideoControllerInitialised;
+  onVideoControllerInitialised;
 }

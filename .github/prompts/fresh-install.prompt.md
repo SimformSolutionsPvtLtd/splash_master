@@ -22,7 +22,7 @@ For broader package guidance, pair with `copilot-instructions.md` and `skills/sp
 
 - Never delete files.
 - Never run destructive commands.
-- Only edit `pubspec.yaml` and `lib/main.dart` (or equivalent entry file).
+- Only edit `pubspec.yaml` and `lib/main.dart` (or equivalent entry file), plus the `material_ui` import change from Step 2.
 - Always show the user what you are about to add/change before applying it.
 - At each step, wait for user confirmation before proceeding.
 
@@ -32,7 +32,7 @@ For broader package guidance, pair with `copilot-instructions.md` and `skills/sp
 
 Read the project's `pubspec.yaml`:
 - Is `splash_master` already present? If yes, tell the user it's already installed and skip to the config steps.
-- Check Flutter SDK constraint and alert if incompatible (`sdk: '>=3.4.3 <4.0.0'` required).
+- Check Flutter SDK constraint and alert if incompatible (`sdk: '>=3.4.3 <4.0.0'` required for image/color only; Flutter 3.47 / Dart 3.13 or newer for the Lottie, Rive and Video packages).
 
 ---
 
@@ -52,9 +52,11 @@ Based on the answer, determine which packages to add to `pubspec.yaml`:
 | Choice | Packages to add                                         |
 |---|---------------------------------------------------------|
 | Image/Color | `splash_master: ^1.0.0`                                 |
-| Lottie | `splash_master: ^1.0.0`, `splash_master_lottie: ^1.0.0` |
-| Rive | `splash_master: ^1.0.0`, `splash_master_rive: ^1.0.0`   |
-| Video | `splash_master: ^1.0.0`, `splash_master_video: ^1.0.0`  |
+| Lottie | `splash_master: ^1.0.0`, `splash_master_lottie: ^2.0.0` |
+| Rive | `splash_master: ^1.0.0`, `splash_master_rive: ^2.0.0`   |
+| Video | `splash_master: ^1.0.0`, `splash_master_video: ^2.0.0`  |
+
+For Lottie, Rive and Video also add `material_ui: ^1.4.0` when the app uses Material widgets, and replace `package:flutter/material.dart` with `package:material_ui/material_ui.dart` in every Dart file, not only the entry file. If the project is on an older Flutter than 3.47, use `^1.0.0` of the Lottie, Rive and Video packages and keep `package:flutter/material.dart`.
 
 Show the user the proposed `pubspec.yaml` additions before applying. After confirmation, add the packages and run `flutter pub get`.
 
