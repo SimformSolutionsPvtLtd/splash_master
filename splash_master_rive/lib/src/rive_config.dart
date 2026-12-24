@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:rive/rive.dart';
 
 /// Configuration class for Rive animation splash screens

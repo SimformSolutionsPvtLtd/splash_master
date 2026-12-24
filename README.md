@@ -58,6 +58,8 @@ dependencies:
 
 > Note: `splash_master_rive`, `splash_master_video`, and `splash_master_lottie` already include `splash_master` as a dependency.
 
+> Note: `splash_master_rive`, `splash_master_video`, and `splash_master_lottie` 2.0.0 and later need Flutter 3.47.0 / Dart 3.13.0 or newer.
+
 ### Minimal splash_master setup (`pubspec.yaml`)
 
 ```yaml

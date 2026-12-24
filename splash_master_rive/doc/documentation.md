@@ -23,10 +23,12 @@
 
 ```yaml
 dependencies:
-  splash_master_rive: ^1.0.0
+  splash_master_rive: ^2.0.0
 ```
 
 > `splash_master_rive` re-exports `splash_master`, so you do not need to add `splash_master` separately.
+
+> `splash_master_rive` 2.0.0 and later need Flutter 3.47.0 / Dart 3.13.0 or newer.
 
 ## 2. Configure native splash in `pubspec.yaml`
 
@@ -75,7 +77,7 @@ import 'package:splash_master_rive/splash_master_rive.dart';
 ## Step 2: Use `SplashMasterRive` as your root widget
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_master_rive/splash_master_rive.dart';
 
 void main() {
@@ -244,6 +246,15 @@ rive.ndk.version=28.1.13356709
 ```
 
 # Migration Guide
+
+## From 1.x to 2.0.0
+
+`splash_master_rive` now uses [`material_ui`](https://pub.dev/packages/material_ui) instead of the deprecated `package:flutter/material.dart`. The `SplashMasterRive` API is unchanged.
+
+1. Upgrade to Flutter 3.47.0 or newer.
+2. Run `flutter pub add material_ui` and replace `package:flutter/material.dart` with `package:material_ui/material_ui.dart` in your app.
+
+If your app still uses `package:flutter/material.dart`, it compiles and runs, but the splash no longer sees your app theme. The default background and loading indicator use the default Material colors, and the next screen opens with the default page transition instead of your theme's `pageTransitionsTheme`. Set `backGroundColor` to keep the background you want. To postpone the migration, stay on `splash_master_rive: ^1.0.0`.
 
 ## From `splash_master` 0.0.3
 

@@ -32,6 +32,8 @@ dependencies:
 
 > Note: `splash_master_video` already includes `splash_master`, so you do not need to add `splash_master` separately.
 
+> Note: `splash_master_video` 2.0.0 and later need Flutter 3.47.0 / Dart 3.13.0 or newer. See the [migration guide](https://github.com/SimformSolutionsPvtLtd/splash_master/blob/master/splash_master_video/doc/documentation.md#from-1x-to-200).
+
 ### Minimal splash_master setup (`pubspec.yaml`)
 
 ```yaml

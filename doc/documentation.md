@@ -53,10 +53,12 @@ For animated splash screens, add the relevant sub-package instead (each re-expor
 ```yaml
 dependencies:
   # Pick the one you need:
-  splash_master_video: ^1.0.0   # Video splash screens
-  splash_master_lottie: ^1.0.0  # Lottie animation splash screens
-  splash_master_rive: ^1.0.0    # Rive animation splash screens
+  splash_master_video: ^2.0.0   # Video splash screens
+  splash_master_lottie: ^2.0.0  # Lottie animation splash screens
+  splash_master_rive: ^2.0.0    # Rive animation splash screens
 ```
+
+> The animation sub-packages need Flutter 3.47.0 / Dart 3.13.0 or newer from version 2.0.0.
 
 ## 2. Install packages
 
@@ -236,7 +238,7 @@ splash_master:
 
 ```yaml
 dependencies:
-  splash_master_rive: ^1.0.0
+  splash_master_rive: ^2.0.0
 ```
 
 ### Basic Usage
@@ -298,7 +300,7 @@ For full API reference see [splash_master_rive README](https://github.com/Simfor
 
 ```yaml
 dependencies:
-  splash_master_video: ^1.0.0
+  splash_master_video: ^2.0.0
 ```
 
 ### Basic Usage
@@ -356,7 +358,7 @@ For full API reference see [splash_master_video README](https://github.com/Simfo
 
 ```yaml
 dependencies:
-  splash_master_lottie: ^1.0.0
+  splash_master_lottie: ^2.0.0
 ```
 
 ### Basic Usage
@@ -408,6 +410,15 @@ For full API reference see [splash_master_lottie README](https://github.com/Simf
 
 # Migration Guides
 This document provides guidance for migrating between different versions of the Splash Master package.
+
+## Migrating the animation packages from 1.x to 2.0.0
+
+`splash_master_rive`, `splash_master_video` and `splash_master_lottie` now use [`material_ui`](https://pub.dev/packages/material_ui) instead of the deprecated `package:flutter/material.dart`. Their widget APIs are unchanged, and `splash_master` itself is not affected.
+
+1. Upgrade to Flutter 3.47.0 or newer.
+2. Run `flutter pub add material_ui` and replace `package:flutter/material.dart` with `package:material_ui/material_ui.dart` in your app.
+
+If your app still uses `package:flutter/material.dart`, it compiles and runs, but these widgets no longer see your app theme: the next screen opens with the default page transition, and the Rive and Lottie splash uses the default Material background unless you set `backGroundColor`. The Rive loading indicator also uses the default colors. To postpone the migration, stay on version `^1.0.0` of these packages.
 
 ## Migrating from 0.0.3 to 1.0.0
 

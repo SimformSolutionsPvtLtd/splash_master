@@ -19,5 +19,6 @@
 library splash_master_lottie;
 
 export 'package:splash_master/splash_master.dart';
+
 export 'src/lottie_config.dart';
 export 'src/lottie_splash.dart';

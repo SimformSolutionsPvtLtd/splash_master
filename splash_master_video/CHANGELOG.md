@@ -1,3 +1,8 @@
+## [2.0.0]
+
+- [Breaking] - Migrated from the deprecated `package:flutter/material.dart` to [`material_ui`](https://pub.dev/packages/material_ui). In apps still on `package:flutter/material.dart`, the page transition no longer follows the app theme.
+- [Breaking] - Raised the minimum Flutter version to 3.47.0 and Dart to 3.13.0.
+
 ## [1.0.0+1]
 
 - Documentation changes

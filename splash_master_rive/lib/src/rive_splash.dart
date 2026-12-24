@@ -22,7 +22,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rive/rive.dart';
 import 'package:splash_master/splash_master.dart';
 import 'package:splash_master_rive/src/rive_config.dart';
@@ -53,9 +53,9 @@ class SplashMasterRive extends StatefulWidget {
     this.onSourceLoaded,
     this.backGroundColor,
   }) : assert(
-          source is Source || source is RiveFileSource,
-          'source must be a Source or RiveFileSource',
-        );
+         source is Source || source is RiveFileSource,
+         'source must be a Source or RiveFileSource',
+       );
 
   /// The source of the Rive animation.
   ///
@@ -138,10 +138,7 @@ class _RiveSplashState extends State<SplashMasterRive> {
         ? SafeArea(child: Center(child: _buildRiveWidget()))
         : Center(child: _buildRiveWidget());
 
-    return Scaffold(
-      backgroundColor: widget.backGroundColor,
-      body: body,
-    );
+    return Scaffold(backgroundColor: widget.backGroundColor, body: body);
   }
 
   void _resetDurationState() {
@@ -180,9 +177,8 @@ class _RiveSplashState extends State<SplashMasterRive> {
       return;
     }
     if (widget.nextScreen == null) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => widget.nextScreen!),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => widget.nextScreen!));
   }
 
   void _initFileLoader() {
@@ -249,16 +245,16 @@ class _RiveSplashState extends State<SplashMasterRive> {
           RiveLoading() =>
             _riveConfig.placeHolder ?? const CircularProgressIndicator(),
           RiveLoaded(:final controller) => RiveWidget(
-              controller: controller,
-              fit: _riveConfig.fit,
-              alignment: _riveConfig.alignment,
-              hitTestBehavior: _riveConfig.hitTestBehavior,
-              cursor: _riveConfig.cursor,
-              layoutScaleFactor: _riveConfig.layoutScaleFactor,
-            ),
+            controller: controller,
+            fit: _riveConfig.fit,
+            alignment: _riveConfig.alignment,
+            hitTestBehavior: _riveConfig.hitTestBehavior,
+            cursor: _riveConfig.cursor,
+            layoutScaleFactor: _riveConfig.layoutScaleFactor,
+          ),
           RiveFailed(:final error) => Center(
-              child: Text('Failed to load Rive: $error'),
-            ),
+            child: Text('Failed to load Rive: $error'),
+          ),
         };
       },
     );

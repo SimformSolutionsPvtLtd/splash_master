@@ -23,7 +23,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_master/splash_master.dart';
 import 'package:splash_master_video/src/video_config.dart';
 import 'package:video_player/video_player.dart';
@@ -91,25 +91,28 @@ class _VideoSplashState extends State<SplashMasterVideo> {
     super.initState();
     _onSourceLoaded = widget.onSourceLoaded ?? SplashMasterVideo.resume;
     _videoController = _getVideoControllerFromSource();
-    _videoController.initialize().then((_) {
-      if (mounted) setState(() {});
-      _videoConfig.onVideoControllerInitialised?.call(_videoController);
-      _onSourceLoaded.call();
-      _timer = Timer(_videoController.value.duration, _onSplashComplete);
-      if (_videoConfig.playImmediately) {
-        _videoController.play();
-      }
-    }).catchError((Object error, StackTrace stackTrace) {
-      _onSourceLoaded.call();
-      FlutterError.reportError(
-        FlutterErrorDetails(
-          exception: error,
-          stack: stackTrace,
-          library: 'splash_master_video',
-          context: ErrorDescription('while initializing video splash'),
-        ),
-      );
-    });
+    _videoController
+        .initialize()
+        .then((_) {
+          if (mounted) setState(() {});
+          _videoConfig.onVideoControllerInitialised?.call(_videoController);
+          _onSourceLoaded.call();
+          _timer = Timer(_videoController.value.duration, _onSplashComplete);
+          if (_videoConfig.playImmediately) {
+            _videoController.play();
+          }
+        })
+        .catchError((Object error, StackTrace stackTrace) {
+          _onSourceLoaded.call();
+          FlutterError.reportError(
+            FlutterErrorDetails(
+              exception: error,
+              stack: stackTrace,
+              library: 'splash_master_video',
+              context: ErrorDescription('while initializing video splash'),
+            ),
+          );
+        });
   }
 
   @override
@@ -179,8 +182,7 @@ class _VideoSplashState extends State<SplashMasterVideo> {
       return;
     }
     if (widget.nextScreen == null) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => widget.nextScreen!),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => widget.nextScreen!));
   }
 }

@@ -22,8 +22,8 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_master/splash_master.dart';
 import 'package:splash_master_lottie/src/lottie_config.dart';
 
@@ -166,8 +166,7 @@ class _SplashMasterLottieState extends State<SplashMasterLottie> {
       return;
     }
     if (widget.nextScreen == null) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => widget.nextScreen!),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => widget.nextScreen!));
   }
 }

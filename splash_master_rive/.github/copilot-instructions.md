@@ -43,10 +43,12 @@ dependencies:
 ```yaml
 dependencies:
   splash_master: ^1.0.0
-  splash_master_rive: ^1.0.0    # Rive animations
-  splash_master_video: ^1.0.0   # Video splash
-  splash_master_lottie: ^1.0.0  # Lottie animations
+  splash_master_rive: ^2.0.0    # Rive animations
+  splash_master_video: ^2.0.0   # Video splash
+  splash_master_lottie: ^2.0.0  # Lottie animations
 ```
+
+> The animation packages need Flutter 3.47 or newer. In apps that use them, add `material_ui: ^1.4.0` and replace `package:flutter/material.dart` with `package:material_ui/material_ui.dart` in every Dart file. On an older Flutter, use `^1.0.0` of these packages and keep `package:flutter/material.dart`.
 
 ---
 
